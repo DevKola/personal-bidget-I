@@ -1,6 +1,7 @@
 import express from 'express';
 import bodyParser from 'body-parser';
 import cors, {type CorsOptions} from 'cors';
+import apiRouter from "./app/api.js";
 
 const app = express();
 
@@ -17,10 +18,6 @@ app.use(cors(options));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
-app.get('/', (req, res) => {
-    res.status(200).send({
-        message: 'Hello World!',
-    })
-})
+app.use('/api', apiRouter)
 
 export default app;
